@@ -1,0 +1,10 @@
+unit Lib.Management.Forms;
+
+interface
+
+type
+  TtpChange = (tpAdd, tpEdit);
+
+implementation
+
+end.

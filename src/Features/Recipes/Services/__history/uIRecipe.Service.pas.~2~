@@ -1,0 +1,17 @@
+unit uIRecipe.Service;
+
+interface
+
+uses
+  uRecipe;
+
+type
+  IRecipeService = interface
+    ['{934DD65F-1335-4024-84FB-7270D2DDD048}']
+
+    procedure Add(aRecipe: TRecipe);
+  end;
+
+implementation
+
+end.

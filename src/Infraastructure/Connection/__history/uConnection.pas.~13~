@@ -1,0 +1,68 @@
+unit uConnection;
+
+interface
+
+uses
+  FireDac.Comp.Client,
+  FireDac.Phys.PG,
+  FireDac.Comp.UI,
+  uIConnection;
+
+type
+  TConnection = class(TInterfacedObject, IConnection)
+    private
+      class var FInstance: TConnection;
+      FConnection: TFDConnection;
+      FPhysPostgres: TFDPhysPgDriverLink;
+      FWaitCursor: TFDGUIxWaitCursor;
+
+      constructor Create;
+      procedure CreateComponents;
+    public
+      class function New: IConnection;
+      function GetConnectionComponent: TFDConnection;
+  end;
+
+implementation
+
+{ TConnection }
+
+constructor TConnection.Create;
+begin
+  CreateComponents;
+end;
+
+class function TConnection.New: IConnection;
+begin
+  if not Assigned(Finstance) then
+    FInstance := Self.Create;
+
+  Result := FInstance;
+end;
+
+procedure TConnection.CreateComponents;
+begin
+  FWaitCursor := TFDGUIxWaitCursor.Create(nil);
+
+  FPhysPostgres.Create(nil);
+  FPhysPostgres.VendorLib := 'libpq.dll';
+  FPhysPostgres.DriverID := 'PG';
+
+  FConnection := TFDConnection.Create(nil);
+  FConnection.Params.DriverID := 'PG';
+  FConnection.Params.Values['Server'] := 'localhost';
+  FConnection.Params.Values['Port'] := '5432';
+  FConnection.Params.Values['Database'] := 'db.blackdesertmanager';
+  FConnection.Params.Values['User_Name'] := 'admin';
+  FConnection.Params.Values['Password'] := '123456';
+  FConnection.LoginPrompt := False;
+
+  FConnection.Connected := True;
+end;
+
+function TConnection.GetConnectionComponent: TFDConnection;
+begin
+  Result := FConnection;
+end;
+
+end.

@@ -1,0 +1,34 @@
+unit uItem;
+
+interface
+
+type
+  TItem = class
+    private
+      FID: integer;
+      FDescricao: String;
+      FPrecoMercado: integer;
+      FPrecoProducao: integer;
+    public
+      constructor Create;
+      destructor Destroy;
+
+      property ID: integer read FID write FID;
+      property Descricao: String read FDescricao write FDescricao;
+      property PrecoMercado: integer read FPrecoMercado write FPrecoMercado;
+      property PrecoProducao: integer read FPrecoProducao write FPrecoProducao;
+  end;
+
+implementation
+
+{ TItem }
+
+constructor TItem.Create;
+begin
+end;
+
+destructor TItem.Destroy;
+begin
+end;
+
+end.

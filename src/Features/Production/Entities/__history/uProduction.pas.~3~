@@ -1,0 +1,27 @@
+unit uProduction;
+
+interface
+
+uses
+  System.Generics.Collections,
+  uItem,
+  uRecipeItem;
+
+type
+  TProduction = class
+    private
+      FRecipeDescription: String;
+
+    public
+      constructor Create;
+      destructor Destroy;
+
+      property RecipeDescription: String read FRecipeDescription write FRecipeDescription;
+
+
+
+  end;
+
+implementation
+
+end.

@@ -1,0 +1,17 @@
+unit uIItemService;
+
+interface
+
+uses
+  System.Generics.Collections,
+  uItem;
+
+type
+  TItemService = interface
+    ['{DB43C365-4213-47D8-AC5D-160D17FEB58F}']
+
+    function GetAll(): TList<TItem>;
+  end;
+implementation
+
+end.

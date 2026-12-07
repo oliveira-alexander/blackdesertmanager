@@ -1,0 +1,33 @@
+unit uRecipe;
+
+interface
+
+type
+  TRecipe = class
+    private
+      FId: Integer;
+      FDescription: String;
+    public
+      constructor Create;
+      destructor Destroy;
+
+      property Id: Integer read FId write FId;
+      property Description: string read FDescription write FDescription
+      ;
+  end;
+
+implementation
+
+{ TRecipe }
+
+constructor TRecipe.Create;
+begin
+
+end;
+
+destructor TRecipe.Destroy;
+begin
+
+end;
+
+end.

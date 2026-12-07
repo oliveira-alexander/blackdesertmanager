@@ -1,0 +1,70 @@
+unit uMenuPresentation;
+
+interface
+
+uses
+  Vcl.Dialogs,
+  Vcl.Forms,
+  Vcl.ExtCtrls,
+  uAppComposition,
+  uConnection,
+  uIConnection,
+  uFrm.Consulta.Itens;
+
+type
+  TMenuPresentation = class
+    private
+      FAppComposition: TAppComposition;
+
+      constructor Create;
+      destructor  Destroy; override ;
+    public
+      class function New: TMenuPresentation;
+
+      procedure FecharAplicacao;
+      function GetConnected: Boolean;
+
+      function OpenConsultaItens: TFrmConsultaItens;
+  end;
+
+implementation
+
+{ TMenuPresentation }
+
+constructor TMenuPresentation.Create;
+begin
+  FAppComposition := TAppComposition.Create;
+end;
+
+class function TMenuPresentation.New: TMenuPresentation;
+begin
+  Result := Self.Create;
+end;
+
+destructor TMenuPresentation.Destroy;
+begin
+  FAppComposition.Free;
+
+  inherited;
+end;
+
+procedure TMenuPresentation.FecharAplicacao;
+begin
+  Application.Terminate;
+end;
+
+function TMenuPresentation.GetConnected: Boolean;
+begin
+  Result := False;
+
+  if TConnection.New.GetConnectionComponent.Connected then
+    Result := True;
+end;
+
+function TMenuPresentation.OpenConsultaItens: TFrmConsultaItens;
+begin
+  Result := FAppComposition.ComposeItems;
+end;
+
+
+end.

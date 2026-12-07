@@ -1,0 +1,31 @@
+unit uFrm.Migrations.Updater;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.ExtCtrls, Vcl.StdCtrls, Vcl.ComCtrls;
+
+type
+  TFrmMigrationsUpdater = class(TForm)
+    pnlBackground: TPanel;
+    pbUpdater: TProgressBar;
+    pnlInfo: TPanel;
+    pnlVersao: TPanel;
+    Label1: TLabel;
+    Label3: TLabel;
+    Image1: TImage;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmMigrationsUpdater: TFrmMigrationsUpdater;
+
+implementation
+
+{$R *.dfm}
+
+end.

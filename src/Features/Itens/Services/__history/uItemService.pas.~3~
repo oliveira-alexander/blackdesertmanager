@@ -1,0 +1,48 @@
+unit uItemService;
+
+interface
+
+uses
+  System.Generics.Collections,
+  uItem,
+  uIItemService;
+
+
+type
+  TItemService = class(TInterfacedObject, IItemService)
+    private
+      constructor Create;
+      destructor Destroy; override;
+    public
+      class function New: IItemService;
+
+      function GetAll(): TList<TItem>;
+  end;
+implementation
+
+{ TItemService }
+
+class function TItemService.New: IItemService;
+begin
+  Result := Self.Create;
+end;
+
+constructor TItemService.Create;
+begin
+
+end;
+
+destructor TItemService.Destroy;
+begin
+
+  inherited;
+end;
+
+function TItemService.GetAll: TList<TItem>;
+begin
+
+end;
+
+
+
+end.

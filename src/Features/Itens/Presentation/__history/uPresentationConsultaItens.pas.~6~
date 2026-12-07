@@ -1,0 +1,52 @@
+unit uPresentationConsultaItens;
+
+interface
+
+uses
+  Data.db,
+  FireDac.Comp.Client;
+
+type
+  TPresentationConsultaItens = class
+    private
+      FMemoryTable: TFDMemTable;
+      FDatasource: TDataSource;
+
+      constructor Create;
+      procedure CriarComponentes;
+    public
+      class function New: TPresentationConsultaItens;
+      destructor Destroy; override;
+
+      property Datasource: TDataSource read FDatasource;
+  end;
+
+implementation
+
+{ TPresentationConsultaItens }
+
+constructor TPresentationConsultaItens.Create;
+begin
+
+end;
+
+procedure TPresentationConsultaItens.CriarComponentes;
+begin
+  FMemoryTable := TFDMemTable.Create(nil);
+  FDatasource := TDataSource.Create(nil);
+
+  FDatasource.DataSet := FMemoryTable;
+end;
+
+destructor TPresentationConsultaItens.Destroy;
+begin
+
+  inherited;
+end;
+
+class function TPresentationConsultaItens.New: TPresentationConsultaItens;
+begin
+
+end;
+
+end.

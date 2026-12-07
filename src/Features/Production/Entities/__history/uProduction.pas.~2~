@@ -1,0 +1,21 @@
+unit uProduction;
+
+interface
+
+uses
+  System.Generics.Collections,
+  uItem,
+  uRecipeItem;
+
+type
+  TProduction = class
+    private
+
+
+    public
+
+  end;
+
+implementation
+
+end.

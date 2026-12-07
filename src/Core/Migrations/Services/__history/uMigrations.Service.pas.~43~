@@ -1,0 +1,92 @@
+unit uMigrations.Service;
+
+interface
+
+uses
+  System.Generics.Collections,
+  StrUtils,
+  SysUtils,
+  uIConnection,
+  uIMiddleware,
+  uIMigrations.Repository,
+  uMigration,
+  uIMigrations.Data,
+  uFrm.Migrations.Updater;
+
+type
+  TMigrationsService = class(TInterfacedObject, IMiddleware)
+    private
+      FRepository: IMigrationsRepository;
+      FMigrationsData: TObjectList<TMigration>;
+
+      constructor Create(aRepository: IMigrationsRepository;
+                         aMigrationsData: IMigrationData);
+      destructor Destroy; override;
+      function GetLastMigrationNumber: Integer;
+    public
+      class function New(aRepository: IMigrationsRepository;
+                         aMigrationsData: IMigrationData): IMiddleware;
+      procedure Execute;
+
+  end;
+
+implementation
+
+{ TMigrationsService }
+
+class function TMigrationsService.New(aRepository: IMigrationsRepository;
+                                      aMigrationsData: IMigrationData): IMiddleware;
+begin
+  Result := Self.Create(aRepository, aMigrationsData);
+end;
+
+constructor TMigrationsService.Create(aRepository: IMigrationsRepository;
+                                      aMigrationsData: IMigrationData);
+begin
+  FRepository := aRepository;
+  FMigrationsData := aMigrationsData.GetMigrations;
+end;
+
+destructor TMigrationsService.Destroy;
+begin
+
+  inherited;
+end;
+
+procedure TMigrationsService.Execute;
+var
+  lMigrationsForm: TFrmMigrationsUpdater;
+  i, lLastMigration : integer;
+begin
+  lMigrationsForm := TFrmMigrationsUpdater.Create(nil);
+  try
+    lLastMigration := GetLastMigrationNumber;
+
+    lMigrationsForm.pbUpdater.Max := lLastMigration;
+    lMigrationsForm.pbUpdater.Step := 1;
+
+    lMigrationsForm.Show;
+
+    for i := 0 to FMigrationsData.Count - 1 do
+      begin
+
+      if i <= lLastMigration then
+        Continue;
+
+      lMigrationsForm.UpdateContent(IntToStr(i));
+
+      FRepository.ExecuteMigration(FMigrationsData[I]);
+    end;
+
+
+  finally
+    lMigrationsForm.Free;
+  end;
+end;
+
+function TMigrationsService.GetLastMigrationNumber: Integer;
+begin
+  Result := FRepository.GetLastVersion;
+end;
+
+end.

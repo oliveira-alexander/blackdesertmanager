@@ -1,0 +1,17 @@
+unit uItemService;
+
+interface
+
+uses
+  System.Generics.Collections,
+  uItem,
+  uIItemService;
+
+
+type
+  TItemService = class(TInterfacedObject, IItemService)
+
+  end;
+implementation
+
+end.

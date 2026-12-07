@@ -1,0 +1,33 @@
+unit uRecipeItem;
+
+interface
+
+type
+  TRecipeItem = class
+    private
+    FId: integer;
+    FItemId: integer;
+    FQuantity: integer;
+    public
+      constructor Create;
+      destructor Destroy;
+
+      property Id: integer read FId write FId;
+      property ItemId: integer read FItemId write FItemId;
+      property Quantity: integer read FQuantity write FQuantity;
+  end;
+implementation
+
+{ TRecipeItem }
+
+constructor TRecipeItem.Create;
+begin
+
+end;
+
+destructor TRecipeItem.Destroy;
+begin
+
+end;
+
+end.

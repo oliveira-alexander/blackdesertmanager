@@ -1,0 +1,31 @@
+unit uProductionItem;
+
+interface
+
+type
+  TProductionItem = class
+    private
+      FDescription: String;
+      FRecipeQuantity: Integer;
+      FMarketPrice: Integer;
+      FProductionCoast: Integer;
+
+    public
+      constructor Create;
+      destructor Destroy;
+
+      property Description: string read FDescription write FDescription;
+      property RecipeQuantity: Integer read FRecipeQuantity write FRecipeQuantity;
+      property MarketPrice: Integer read FMarketPrice write FMarketPrice;
+  end;
+
+implementation
+
+{ TProductionItem }
+
+destructor TProductionItem.Destroy;
+begin
+
+end;
+
+end.

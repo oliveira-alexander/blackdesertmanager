@@ -1,0 +1,110 @@
+unit uMenu;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages,
+  System.SysUtils, System.Variants,
+  System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
+  Vcl.ExtCtrls, uMenuPresentation,
+  Vcl.StyledPanel, Vcl.ButtonStylesAttributes, Vcl.StyledButton,
+  Vcl.StyledAnimatedButton, System.Skia, Vcl.Skia, Vcl.Buttons, Vcl.StdCtrls;
+
+type
+  TfrmMenu = class(TForm)
+    pnlContent: TStyledPanel;
+    pnlMenu: TPanel;
+    btnHome: TSpeedButton;
+    imgLogo: TSkAnimatedImage;
+    btnItens: TSpeedButton;
+    btnReceitas: TSpeedButton;
+    btnProducao: TSpeedButton;
+    btnFechar: TSpeedButton;
+    StyledPanel1: TStyledPanel;
+    lblStatus: TLabel;
+    SkLabel1: TLabel;
+    procedure OpenForm(aForm: TFormClass);
+    procedure ButtonsOnMouseEnter(Sender: TObject);
+    procedure ButtonsOnMouseLeave(Sender: TObject);
+    procedure btnFecharClick(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
+    procedure FormDestroy(Sender: TObject);
+  private
+    { Private declarations }
+    FPresentation: TMenuPresentation;
+
+    procedure GetConnectionStatus;
+
+  public
+    { Public declarations }
+  end;
+
+var
+  frmMenu: TfrmMenu;
+
+implementation
+
+uses
+  uFrmConsultaItens;
+
+{$R *.dfm}
+
+procedure TfrmMenu.btnFecharClick(Sender: TObject);
+begin
+  FPresentation.FecharAplicacao;
+end;
+
+procedure TfrmMenu.OpenForm(aForm: TFormClass);
+var
+  lForm: TForm;
+begin
+  while pnlContent.ComponentCount > 0 do
+    pnlContent.Components[0].Free;
+
+  lForm := aForm.Create(nil);
+  lForm.Parent := pnlContent;
+  lForm.BorderStyle := bsNone;
+  lForm.Align := alClient;
+  lForm.Show;
+end;
+
+procedure TfrmMenu.ButtonsOnMouseEnter(Sender: TObject);
+begin
+  TSpeedButton(Sender).Font.Color := clBlack;
+  TSpeedButton(Sender).Font.Size := 13;
+end;
+
+procedure TfrmMenu.ButtonsOnMouseLeave(Sender: TObject);
+begin
+  TSpeedButton(Sender).Font.Color := clWhite;
+  TSpeedButton(Sender).Font.Size := 11;
+end;
+
+procedure TfrmMenu.FormCreate(Sender: TObject);
+begin
+  FPresentation := TMenuPresentation.New;
+
+  GetConnectionStatus;
+end;
+
+procedure TfrmMenu.FormDestroy(Sender: TObject);
+begin
+  FPresentation.Free;
+end;
+
+procedure TfrmMenu.GetConnectionStatus;
+begin
+  if FPresentation.GetConnected then
+    begin
+      lblStatus.Font.Color := clGreen;
+      lblStatus.Caption := 'Conectado';
+    end
+  else
+    begin
+      lblStatus.Font.Color := clRed;
+      lblStatus.Caption := 'Sem Conexão';
+    end;
+end;
+
+end.

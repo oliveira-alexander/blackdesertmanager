@@ -1,0 +1,46 @@
+unit uAppComposition;
+
+interface
+
+uses
+  uFrm.Consulta.Itens,
+  uIRepository.Item,
+  uIService.Item,
+  uPresenter.Consulta.Itens;
+
+type
+  TAppComposition = class
+    private
+
+    public
+      constructor Create;
+      destructor Destroy; override;
+
+      function ComposeItems: TFrmConsultaItens;
+  end;
+
+implementation
+
+{ TAppComposition }
+
+constructor TAppComposition.Create;
+begin
+
+end;
+
+destructor TAppComposition.Destroy;
+begin
+
+  inherited;
+end;
+
+function TAppComposition.ComposeItems : TFrmConsultaItens;
+var
+  lRepository: IItemRepository;
+  lService: IItemService;
+  lPresenter: TItemPresen
+begin
+
+end;
+
+end.

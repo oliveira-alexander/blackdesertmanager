@@ -1,0 +1,73 @@
+unit uProduction.Repository;
+
+interface
+
+uses
+  FireDAC.Comp.Client,
+  uIProduction.Repository,
+  uIConnection,
+  uProduction,
+  uProductionItem;
+
+type
+  TProductionRepository = class(TInterfacedObject, IProductionRepository)
+    private
+      FConnection: IConnection;
+
+      Constructor Create(aConnection: IConnection);
+      destructor Destroy;
+    public
+      class function New(aConnection: IConnection): IProductionRepository;
+      function GetProductionRecipe(aId: Integer): TRecipe;
+  end;
+
+implementation
+
+{ TProductionRepository }
+
+class function TProductionRepository.New(
+  aConnection: IConnection): IProductionRepository;
+begin
+  Result := Self.Create(aConnection);
+end;
+
+constructor TProductionRepository.Create(aConnection: IConnection);
+begin
+  FConnection := aConnection;
+end;
+
+destructor TProductionRepository.Destroy;
+begin
+
+end;
+
+function TProductionRepository.GetProductionRecipe(aId: Integer): TRecipe;
+var
+  oQuery: TFDQuery;
+begin
+  oQuery := TFDQuery.Create(nil);
+  try
+    oQuery.Connection := FConnection.GetConnectionComponent;
+
+    oQuery.SQL.Add('SELECT r.description AS "recipe", ' +
+      ' ri.quantity AS "quantity", ' +
+      '	i.description AS "item_description", ' +
+      '	i.market_price AS "market_price", ' +
+      '	i.production_coast AS "production_coast" ' +
+      '  FROM RECIPES r ' +
+      '  LEFT JOIN RECIPE_ITEMS ri ' +
+      '   ON r.ID = ri.Recipe_id ' +
+      '  LEFT JOIN ITEMS i ' +
+      '   ON ri.item_id = i.id" ' +
+      ' WHERE r.ID = :ID ');
+
+    oQuery.ParamByName('ID').AsInteger :- aId;
+
+  finally
+    oQuery.Free;
+  end;
+end;
+
+
+
+end.

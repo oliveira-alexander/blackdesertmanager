@@ -1,0 +1,73 @@
+unit uFrm.Recipe.Management;
+
+interface
+
+uses
+  Winapi.Windows,
+  Winapi.Messages,
+  System.SysUtils,
+  System.Variants,
+  System.Classes,
+  Vcl.Graphics,
+  Vcl.Controls,
+  Vcl.Forms,
+  Vcl.Dialogs,
+  Vcl.ButtonStylesAttributes,
+  Vcl.StdCtrls,
+  Vcl.DBCtrls,
+  Vcl.Imaging.pngimage,
+  Vcl.ExtCtrls,
+  Vcl.StyledPanel,
+  Vcl.DBCGrids,
+  Vcl.StyledButton,
+  uIRecipe.Service;
+
+type
+  TFrmRecipeManagement = class(TForm)
+    pnlBackground: TPanel;
+    Panel1: TPanel;
+    Label1: TLabel;
+    Image1: TImage;
+    Panel2: TPanel;
+    Panel3: TPanel;
+    btnAdicionar: TStyledSpeedButton;
+    dbgItens: TDBCtrlGrid;
+    Panel6: TPanel;
+    Label2: TLabel;
+    Label3: TLabel;
+    Panel4: TPanel;
+    pnlId: TPanel;
+    pnlDescricao: TPanel;
+    DBText1: TDBText;
+    DBText2: TDBText;
+    procedure FormShow(Sender: TObject);
+  private
+    { Private declarations }
+    FService: IRecipeService;
+    class function New(aRecipeService: IRecipeService): TFrmRecipeManagement; static;
+  public
+    { Public declarations }
+    constructor Create(aService: IRecipeService); reintroduce; overload;
+  end;
+
+var
+  FrmRecipeManagement: TFrmRecipeManagement;
+
+implementation
+
+{$R *.dfm}
+
+constructor TFrmRecipeManagement.Create(aService: IRecipeService);
+begin
+  inherited Create(nil);
+
+  FService := aService;
+end;
+
+procedure TFrmRecipeManagement.FormShow(Sender: TObject);
+begin
+  Label2.Width := pnlId.Width;
+  Label3.Width := pnlDescricao.Width;
+end;
+
+end.

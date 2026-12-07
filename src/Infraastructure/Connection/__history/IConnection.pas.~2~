@@ -1,0 +1,13 @@
+unit IConnection;
+
+interface
+
+type
+  IConnection = interface
+    ['{C9141AE0-5B83-442A-82A3-6B24E6A06891}']
+    function GetConnectionComponent
+  end;
+
+implementation
+
+end.

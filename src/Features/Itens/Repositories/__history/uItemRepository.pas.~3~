@@ -1,0 +1,16 @@
+unit uItemRepository;
+
+interface
+
+uses
+  System.Generics.Collections,
+  uIItemRepository,
+  uItem;
+
+type
+  TItemRepository = class(TInterfacedObject, IItemRepository)
+
+  end;
+implementation
+
+end.

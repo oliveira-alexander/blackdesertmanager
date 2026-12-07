@@ -1,0 +1,62 @@
+unit uDependencyInjector;
+
+interface
+
+uses
+  uIConnection,
+  uConnection,
+  uFrm.Items.Management,
+  uItem.Management.Presenter,
+  uIItem.Repository,
+  uItem.Repository,
+  uIItem.Service,
+  uItem.Service,
+  uFrm.Recipe.Management,
+  uRecipe.Management.Presenter,
+  uIRecipe.Repository,
+  uRecipe.Repository,
+  uIRecipe.Service,
+  uRecipe.Service;
+
+type
+  TDependencyInjector = class
+    private
+      FConnection: IConnection;
+
+    public
+      constructor Create;
+      destructor Destroy; override;
+
+      function InjectItemManagement: TFrmItemsManagement;
+      function InjectRecipeManagement: TFrm
+  end;
+
+implementation
+
+{ TAppComposition }
+
+constructor TDependencyInjector.Create;
+begin
+  FConnection := TConnection.New;
+end;
+
+destructor TDependencyInjector.Destroy;
+begin
+
+  inherited;
+end;
+
+function TDependencyInjector.InjectItemManagement : TFrmItemsManagement;
+var
+  lRepository: IItemRepository;
+  lService: IItemService;
+  lPresenter: TItemManagementPreseanter;
+begin
+  lRepository := TItemRepository.New(FConnection);
+  lService := TItemService.New(lRepository);
+  lPresenter := TItemManagementPreseanter.New(lService);
+
+  Result := TFrmItemsManagement.Create(lPresenter);
+end;
+
+end.

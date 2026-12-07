@@ -1,0 +1,51 @@
+unit uRepository.Item;
+
+interface
+
+uses
+  System.Generics.Collections,
+  uRepository.Item,
+  uItem,
+  uIConnection;
+
+type
+  TItemRepository = class(TInterfacedObject, IItemRepository)
+  private
+    FConnection: IConnection;
+
+    constructor Create(aConnection: IConnection);
+    destructor Destroy; override;
+  public
+    class function New(aConnection: IConnection): IItemRepository;
+
+    function GetAll: TList<TItem>;
+  end;
+
+implementation
+
+{ TItemRepository }
+
+class function TItemRepository.New(aConnection: IConnection): IItemRepository;
+begin
+  Result := Self.Create(aConnection);
+end;
+
+constructor TItemRepository.Create;
+begin
+  FConnection := aConnection;
+end;
+
+destructor TItemRepository.Destroy;
+begin
+
+  inherited;
+end;
+
+function TItemRepository.GetAll: TList<TItem>;
+begin
+
+end;
+
+
+
+end.

@@ -1,0 +1,52 @@
+unit uItemService;
+
+interface
+
+uses
+  System.Generics.Collections,
+  uItem,
+  uIItemService,
+  uIItemRepository;
+
+
+type
+  TItemService = class(TInterfacedObject, IItemService)
+    private
+      FRepository: IItemRepository;
+
+      constructor Create;
+      destructor Destroy; override;
+    public
+      class function New(aItemRepository: IItemRepository): IItemService;
+
+      function GetAll(): TList<TItem>;
+  end;
+implementation
+
+{ TItemService }
+
+class function TItemService.New(aItemRepository: IItemRepository): IItemService;
+begin
+  Result := Self.Create;
+  FRepository := aItemRepository;
+end;
+
+constructor TItemService.Create;
+begin
+
+end;
+
+destructor TItemService.Destroy;
+begin
+
+  inherited;
+end;
+
+function TItemService.GetAll: TList<TItem>;
+begin
+
+end;
+
+
+
+end.

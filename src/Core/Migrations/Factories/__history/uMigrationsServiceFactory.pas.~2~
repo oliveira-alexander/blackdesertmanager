@@ -1,0 +1,20 @@
+unit uMigrationsServiceFactory;
+
+interface
+
+uses
+  uConnection,
+  uMigrations.Repository,
+  uMigrations.Data,
+  uMigrations.Service;
+
+type
+  TMigrationsServiceFactory = class
+    private
+    public
+
+  end;
+
+implementation
+
+end.

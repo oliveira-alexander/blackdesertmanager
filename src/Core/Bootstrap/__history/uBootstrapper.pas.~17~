@@ -1,0 +1,68 @@
+unit uBootstrapper;
+
+interface
+
+uses
+  System.Generics.Collections,
+  uIBootstrapper,
+  uIMiddleware;
+
+type
+  TBootstrapper = class(TInterfacedObject, IBootstrapper)
+    private
+      FMiddlewares: TList<IMiddleware>;
+
+      constructor Create(aConnection: IConnection);
+      destructor Destroy; override;
+    public
+      class function New: IBootstrapper;
+      function AddMiddleware(aMiddleware: IMiddleware): IBootstrapper;
+      procedure Execute;
+  end;
+
+implementation
+
+{ TBootstrapper }
+
+class function TBootstrapper.New(aConnection: IConnection): IBootstrapper;
+begin
+  Result := Self.Create(aConnection);
+end;
+
+function TBootstrapper.AddMiddleware(aMiddleware: IMiddleware;
+  aConnection: IConnection): IBootstrapper;
+begin
+  Result :=
+end;
+
+constructor TBootstrapper.Create(aConnection: IConnection);
+begin
+  FConnection := aConnection;
+  FMiddlewares := TList<IMiddleware>.Create;
+end;
+
+destructor TBootstrapper.Destroy;
+begin
+  FMiddlewares.Free;
+
+  inherited;
+end;
+
+function TBootstrapper.AddMiddleware(aMiddleware: IMiddleware): IBootstrapper;
+begin
+  FMiddlewares.Add(aMiddleware);
+
+  Result := Self;
+end;
+
+procedure TBootstrapper.Execute;
+var
+  lMiddleware: IMiddleware;
+begin
+  for lMiddleware in FMiddlewares do
+    lMiddleware.Execute;
+end;
+
+
+
+end.

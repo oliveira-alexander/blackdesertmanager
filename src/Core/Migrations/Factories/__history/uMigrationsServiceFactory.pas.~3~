@@ -1,0 +1,55 @@
+unit uMigrationsServiceFactory;
+
+interface
+
+uses
+  uIConnection,
+  uIMigrations.Repository,
+  uMigrations.Repository,
+  uIMigrations.Data,
+  uMigrations.Data,
+  uMigrations.Service;
+
+type
+  TMigrationsServiceFactory = class
+    private
+      FConnection: IConnection;
+
+      constructor Create(aConnection: IConnection);
+      destructor Destroy; override;
+    public
+      class function New(aConnection: IConnection): TMigrationsServiceFactory;
+      function CreateMigrationService: TMigrationsService;
+  end;
+
+implementation
+
+{ TMigrationsServiceFactory }
+
+class function TMigrationsServiceFactory.New(
+  aConnection: IConnection): TMigrationsServiceFactory;
+begin
+  Result := Self.Create(aConnection);
+end;
+
+constructor TMigrationsServiceFactory.Create(aConnection: IConnection);
+begin
+  FConnection := aConnection;
+end;
+
+function TMigrationsServiceFactory.CreateMigrationService: TMigrationsService;
+var
+  lRepository: IMigrat
+begin
+
+end;
+
+destructor TMigrationsServiceFactory.Destroy;
+begin
+
+  inherited;
+end;
+
+
+
+end.
