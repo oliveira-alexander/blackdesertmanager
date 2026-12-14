@@ -60,9 +60,5 @@ begin
   Bootstrapper.Execute;
 
   Application.CreateForm(TfrmMenu, frmMenu);
-  Application.CreateForm(TFrmItemsEdit, FrmItemsEdit);
-  Application.CreateForm(TFrmRecipeManagement, FrmRecipeManagement);
-  Application.CreateForm(TFrmRecipeEdit, FrmRecipeEdit);
-  Application.CreateForm(TFrmProductionManager, FrmProductionManager);
   Application.Run;
 end.

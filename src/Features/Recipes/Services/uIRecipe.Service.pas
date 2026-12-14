@@ -17,7 +17,7 @@ type
     function GetItems: TList<Titem>;
 
     procedure Add(aRecipe: TRecipe);
-    procedure Edit(aOldRecipe, aNewRecipe: TRecipe);
+    procedure Edit(aOldRecipe: TRecipe);
     procedure Delete(aId: Integer);
   end;
 

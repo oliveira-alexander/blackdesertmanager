@@ -1814,8 +1814,7 @@ object FrmItemsEdit: TFrmItemsEdit
         Margins.Bottom = 15
         Align = alTop
         BevelInner = bvNone
-        BevelKind = bkFlat
-        BevelOuter = bvRaised
+        BevelOuter = bvNone
         TabOrder = 1
       end
       object edtCustoProducao: TEdit

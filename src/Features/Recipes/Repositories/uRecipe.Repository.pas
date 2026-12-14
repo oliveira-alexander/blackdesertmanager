@@ -23,6 +23,8 @@ type
       procedure SaveRecipe(aRecipe: TRecipe; out aId: Integer);
       procedure SaveRecipeItems(aItems: TList<TRecipeItem>; aRecipeId: Integer);
 
+      procedure EditRecipeById(aRecipe: TRecipe);
+
       procedure DeleteRecipe(aId: Integer);
       procedure DeleteRecipeItems(aRecipeId: Integer);
 
@@ -33,6 +35,7 @@ type
 
       procedure Add(aRecipe: TRecipe);
       procedure Delete(aId: Integer);
+      procedure EditRecipe(aRecipe: TRecipe);
 
       function GetRecipeByDescription(aDescription: String): TRecipe;
       function GetRecipeById(aId: Integer): TRecipe;
@@ -152,9 +155,40 @@ begin
 
 end;
 
+procedure TRecipeRepository.EditRecipe(aRecipe: TRecipe);
+begin
+  FConnection.GetConnectionComponent.StartTransaction;
+  try
+    EditRecipeById(aRecipe);
+    DeleteRecipeItems(aRecipe.Id);
+    SaveRecipeItems(aRecipe.Items, aRecipe.Id);
+    FConnection.GetConnectionComponent.Commit;
+  except
+    FConnection.GetConnectionComponent.Rollback;
+    raise;
+  end;
+end;
+
+procedure TRecipeRepository.EditRecipeById(aRecipe: TRecipe);
+var
+  oQuery: TFDQuery;
+begin
+  oQuery := TFDQuery.Create(nil);
+  try
+    oQuery.Connection := FConnection.GetConnectionComponent;
+    oQuery.SQL.Add('UPDATE RECIPES SET description = :description' +
+                   ' WHERE id = :id');
+    oQuery.ParamByName('id').AsInteger := aRecipe.Id;
+    oQuery.ParamByName('description').AsString := aRecipe.Description;
+
+    oQuery.ExecSQL;
+    finally
+    oQuery.Free;
+  end;
+end;
+
 function TRecipeRepository.GetAll: TList<TRecipe>;
 var
-  i: Integer;
   oQuery: TFDQuery;
   lRecipe: TRecipe;
 begin
@@ -167,13 +201,14 @@ begin
     oQuery.Open;
 
     oQuery.First;
-    for I := 0 to oQuery.RecordCount - 1 do
+    while not oQuery.Eof do
       begin
         lRecipe := TRecipe.Create;
         lRecipe.Id := oQuery.FieldByName('ID').AsInteger;
         lRecipe.Description := oQuery.FieldByName('DESCRIPTION').AsString;
 
-        Result.Add(lRecipe)
+        Result.Add(lRecipe);
+        oQuery.Next;
       end;
   finally
     oQuery.Free;

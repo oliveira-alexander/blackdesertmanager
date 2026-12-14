@@ -45,13 +45,11 @@ type
     DBText2: TDBText;
     pnlBtnExcluir: TStyledPanel;
     pnlBtnAlterar: TStyledPanel;
-    StyledPanel5: TStyledPanel;
     StyledPanel6: TStyledPanel;
     DBText1: TDBText;
     StyledPanel7: TStyledPanel;
     DBText3: TDBText;
     Panel4: TPanel;
-    Label2: TLabel;
     Label3: TLabel;
     Label4: TLabel;
     Label5: TLabel;
@@ -96,7 +94,6 @@ end;
 
 procedure TFrmItemsManagement.FormShow(Sender: TObject);
 begin
-  Label2.Width := StyledPanel5.Width;
   Label3.Width := StyledPanel2.Width;
   Label4.Width := StyledPanel6.Width;
   Label5.Width := StyledPanel7.Width;

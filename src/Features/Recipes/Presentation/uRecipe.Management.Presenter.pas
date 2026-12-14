@@ -83,7 +83,7 @@ end;
 procedure TRecipeManagementPresenter.Edit;
 var
   lRecipeEdit: TFrmRecipeEdit;
-  lRecipe, lNewRecipe: TRecipe;
+  lRecipe: TRecipe;
 begin
   lRecipe := FService.GetRecipeById(FDataSet.FieldByName('ID').AsInteger);
   lRecipeEdit := TFrmRecipeEdit.Create(tpEdit, GetItemsList, lRecipe);
@@ -91,10 +91,7 @@ begin
     lRecipeEdit.ShowModal;
 
     if lRecipeEdit.ModalResult = mrOk then
-      begin
-        lNewRecipe := lRecipeEdit.Recipe;
-        FService.Edit(lRecipe, lNewRecipe);
-      end;
+      FService.Edit(lRecipe);
 
     GetRecipes;
   finally

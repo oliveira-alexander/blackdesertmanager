@@ -8,7 +8,8 @@ uses
   uRecipe,
   uIRecipe.Service,
   uIItem.Repository,
-  uIRecipe.Repository;
+  uIRecipe.Repository,
+  uRecipeItem;
 
 type
   TRecipeService = class(TInterfacedObject, IRecipeService)
@@ -22,7 +23,7 @@ type
       class function New(aRepository: IRecipeRepository; aItemRepository: IItemRepository): IRecipeService;
 
       procedure Add(aRecipe: TRecipe);
-      procedure Edit(aOldRecipe, aNewRecipe: TRecipe);
+      procedure Edit(aOldRecipE: TRecipe);
       procedure Delete(aId: Integer);
 
       function GetRecipeByDescription(aDescription: String): TRecipe;
@@ -59,13 +60,11 @@ begin
 
 end;
 
-procedure TRecipeService.Edit(aOldRecipe, aNewRecipe: TRecipe);
+procedure TRecipeService.Edit(aOldRecipe: TRecipe);
 var
-  lRecipe: TRecipe;
+  lRecipeItem: TRecipeItem;
 begin
-  lRecipe := TRecipe.Create;
-  lRecipe.Id := aOldRecipe.Id;
-  lRecipe.Description := aOldRecipe.Description;
+  FRepository.EditRecipe(aOldRecipe)
 end;
 
 function TRecipeService.GetItems: TList<Titem>;

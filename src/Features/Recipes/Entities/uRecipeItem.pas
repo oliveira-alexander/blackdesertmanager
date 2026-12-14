@@ -13,7 +13,7 @@ type
       FQuantity: integer;
     public
       constructor Create;
-      destructor Destroy;
+      destructor Destroy; override;
 
       property Id: integer read FId write FId;
       property Item: TItem read FItem write Fitem;
@@ -30,7 +30,7 @@ end;
 
 destructor TRecipeItem.Destroy;
 begin
-
+  Inherited Destroy;
 end;
 
 end.

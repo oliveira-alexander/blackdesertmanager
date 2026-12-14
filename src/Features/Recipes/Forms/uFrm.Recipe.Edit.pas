@@ -94,7 +94,6 @@ type
     procedure AddRecipeItem(aItemCombo: TComboFlat; aQuantityEdit: TEdit);
     procedure FillRecipeFields;
     procedure EditRecipe;
-
   public
     { Public declarations }
     constructor Create(aTypeChange: TTypeChange; aItemsList: TList<TItem>; aRecipe: TRecipe = nil);
@@ -112,22 +111,13 @@ implementation
 
 procedure TFrmRecipeEdit.AddRecipe;
 begin
-  FRecipe.Description := cbReceita.Text;
+  FRecipe.Description := Trim(cbReceita.Text);
 
-  if cbItem1.Text <> EmptyStr then
-    AddRecipeItem(cbItem1, edtQuantidadeItem1);
-
-  if cbItem2.Text <> EmptyStr then
-    AddRecipeItem(cbItem2, edtQuantidadeItem2);
-
-  if cbItem3.Text <> EmptyStr then
-    AddRecipeItem(cbItem3, edtQuantidadeItem3);
-
-  if cbItem4.Text <> EmptyStr then
-    AddRecipeItem(cbItem4, edtQuantidadeItem4);
-
-  if cbItem5.Text <> EmptyStr then
-    AddRecipeItem(cbItem5, edtQuantidadeItem5);
+  AddRecipeItem(cbItem1, edtQuantidadeItem1);
+  AddRecipeItem(cbItem2, edtQuantidadeItem2);
+  AddRecipeItem(cbItem3, edtQuantidadeItem3);
+  AddRecipeItem(cbItem4, edtQuantidadeItem4);
+  AddRecipeItem(cbItem5, edtQuantidadeItem5);
 end;
 
 procedure TFrmRecipeEdit.AddRecipeItem(aItemCombo: TComboFlat;
@@ -135,10 +125,13 @@ procedure TFrmRecipeEdit.AddRecipeItem(aItemCombo: TComboFlat;
 var
   lRecipeItem: TRecipeItem;
 begin
+  if (aItemCombo.SelectedObject = nil) or (Trim(aQuantityEdit.Text) = EmptyStr) then
+    Exit;
+
   lRecipeItem := TRecipeItem.Create;
 
   lRecipeItem.Item := TItem(aItemCombo.SelectedObject);
-  lRecipeItem.Quantity := StrToInt(aQuantityEdit.Text);
+  lRecipeItem.Quantity := StrToInt(Trim(aQuantityEdit.Text));
 
   FRecipe.Items.Add(lRecipeItem);
 end;
@@ -151,7 +144,31 @@ begin
 end;
 
 procedure TFrmRecipeEdit.btnSalvarClick(Sender: TObject);
+var
+  lQuantity: Integer;
 begin
+  if Trim(cbReceita.Text) = EmptyStr then
+  begin
+    MessageDlg('Informe a descrição da receita.', mtWarning, [mbOK], 0);
+    cbReceita.SetFocus;
+    Exit;
+  end;
+
+  if ((cbItem1.SelectedObject <> nil) and
+      (not TryStrToInt(Trim(edtQuantidadeItem1.Text), lQuantity) or (lQuantity <= 0))) or
+     ((cbItem2.SelectedObject <> nil) and
+      (not TryStrToInt(Trim(edtQuantidadeItem2.Text), lQuantity) or (lQuantity <= 0))) or
+     ((cbItem3.SelectedObject <> nil) and
+      (not TryStrToInt(Trim(edtQuantidadeItem3.Text), lQuantity) or (lQuantity <= 0))) or
+     ((cbItem4.SelectedObject <> nil) and
+      (not TryStrToInt(Trim(edtQuantidadeItem4.Text), lQuantity) or (lQuantity <= 0))) or
+     ((cbItem5.SelectedObject <> nil) and
+      (not TryStrToInt(Trim(edtQuantidadeItem5.Text), lQuantity) or (lQuantity <= 0))) then
+  begin
+    MessageDlg('Informe uma quantidade inteira maior que zero para cada item selecionado.', mtWarning, [mbOK], 0);
+    Exit;
+  end;
+
   if FTypeChange = tpAdd then
     AddRecipe
   else
@@ -198,24 +215,15 @@ end;
 
 procedure TFrmRecipeEdit.EditRecipe;
 begin
-  FRecipe.Description := cbReceita.Text;
+  FRecipe.Description := Trim(cbReceita.Text);
 
   FRecipe.Items.Clear;
 
-  if cbItem1.Text <> EmptyStr then
-    AddRecipeItem(cbItem1, edtQuantidadeItem1);
-
-  if cbItem2.Text <> EmptyStr then
-    AddRecipeItem(cbItem2, edtQuantidadeItem2);
-
-  if cbItem3.Text <> EmptyStr then
-    AddRecipeItem(cbItem3, edtQuantidadeItem3);
-
-  if cbItem4.Text <> EmptyStr then
-    AddRecipeItem(cbItem4, edtQuantidadeItem4);
-
-  if cbItem5.Text <> EmptyStr then
-    AddRecipeItem(cbItem5, edtQuantidadeItem5);
+  AddRecipeItem(cbItem1, edtQuantidadeItem1);
+  AddRecipeItem(cbItem2, edtQuantidadeItem2);
+  AddRecipeItem(cbItem3, edtQuantidadeItem3);
+  AddRecipeItem(cbItem4, edtQuantidadeItem4);
+  AddRecipeItem(cbItem5, edtQuantidadeItem5);
 end;
 
 procedure TFrmRecipeEdit.FillItemComboBoxes(aItems: TList<TItem>);

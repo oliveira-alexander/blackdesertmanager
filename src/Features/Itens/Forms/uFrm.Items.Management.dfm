@@ -750,7 +750,7 @@ object FrmItemsManagement: TFrmItemsManagement
       Left = 16
       Top = 209
       Width = 742
-      Height = 300
+      Height = 1200
       ParentCustomHint = False
       Align = alTop
       AllowDelete = False
@@ -768,7 +768,7 @@ object FrmItemsManagement: TFrmItemsManagement
       ParentFont = False
       ParentShowHint = False
       TabOrder = 3
-      RowCount = 5
+      RowCount = 20
       ShowHint = False
       object Panel5: TPanel
         Left = 0
@@ -782,20 +782,20 @@ object FrmItemsManagement: TFrmItemsManagement
         ShowCaption = False
         TabOrder = 0
         object StyledPanel1: TStyledPanel
-          Left = 563
+          Left = 623
           Top = 1
-          Width = 161
+          Width = 101
           Height = 58
           Align = alRight
           Alignment = taLeftJustify
           Padding.Left = 10
           Padding.Top = 10
-          Padding.Right = 40
+          Padding.Right = 10
           Padding.Bottom = 10
           TabOrder = 0
           StyleDrawType = btRoundRect
           object pnlBtnExcluir: TStyledPanel
-            Left = 86
+            Left = 56
             Top = 10
             Width = 35
             Height = 38
@@ -805,6 +805,7 @@ object FrmItemsManagement: TFrmItemsManagement
             StyleDrawType = btRoundRect
             StyleFamily = 'Bootstrap'
             StyleClass = 'Danger'
+            ExplicitLeft = 86
             object Image3: TImage
               Left = 0
               Top = 0
@@ -1167,7 +1168,7 @@ object FrmItemsManagement: TFrmItemsManagement
           end
           object pnlBtnAlterar: TStyledPanel
             AlignWithMargins = True
-            Left = 41
+            Left = 11
             Top = 10
             Width = 35
             Height = 38
@@ -1181,6 +1182,7 @@ object FrmItemsManagement: TFrmItemsManagement
             StyleDrawType = btRoundRect
             StyleFamily = 'Bootstrap'
             StyleClass = 'Warning'
+            ExplicitLeft = 41
             object Image2: TImage
               Left = 0
               Top = 0
@@ -1616,9 +1618,9 @@ object FrmItemsManagement: TFrmItemsManagement
           end
         end
         object StyledPanel2: TStyledPanel
-          Left = 96
+          Left = 1
           Top = 1
-          Width = 221
+          Width = 362
           Height = 58
           Align = alClient
           Padding.Left = 10
@@ -1627,10 +1629,12 @@ object FrmItemsManagement: TFrmItemsManagement
           Padding.Bottom = 10
           TabOrder = 1
           StyleDrawType = btRoundRect
+          ExplicitLeft = 96
+          ExplicitWidth = 221
           object DBText2: TDBText
             Left = 10
             Top = 5
-            Width = 201
+            Width = 342
             Height = 43
             Align = alClient
             Alignment = taCenter
@@ -1648,21 +1652,8 @@ object FrmItemsManagement: TFrmItemsManagement
             ExplicitHeight = 26
           end
         end
-        object StyledPanel5: TStyledPanel
-          Left = 1
-          Top = 1
-          Width = 95
-          Height = 58
-          Align = alLeft
-          Padding.Left = 10
-          Padding.Top = 5
-          Padding.Right = 10
-          Padding.Bottom = 10
-          TabOrder = 2
-          StyleDrawType = btRoundRect
-        end
         object StyledPanel6: TStyledPanel
-          Left = 317
+          Left = 363
           Top = 1
           Width = 123
           Height = 58
@@ -1671,8 +1662,9 @@ object FrmItemsManagement: TFrmItemsManagement
           Padding.Top = 5
           Padding.Right = 10
           Padding.Bottom = 10
-          TabOrder = 3
+          TabOrder = 2
           StyleDrawType = btRoundRect
+          ExplicitLeft = 317
           object DBText1: TDBText
             Left = 10
             Top = 5
@@ -1695,21 +1687,23 @@ object FrmItemsManagement: TFrmItemsManagement
           end
         end
         object StyledPanel7: TStyledPanel
-          Left = 440
+          Left = 486
           Top = 1
-          Width = 123
+          Width = 137
           Height = 58
           Align = alRight
           Padding.Left = 10
           Padding.Top = 5
           Padding.Right = 10
           Padding.Bottom = 10
-          TabOrder = 4
+          TabOrder = 3
           StyleDrawType = btRoundRect
+          ExplicitLeft = 457
+          ExplicitTop = 6
           object DBText3: TDBText
             Left = 10
             Top = 5
-            Width = 103
+            Width = 117
             Height = 43
             Align = alClient
             Alignment = taCenter
@@ -1724,6 +1718,7 @@ object FrmItemsManagement: TFrmItemsManagement
             Layout = tlCenter
             ExplicitLeft = 6
             ExplicitTop = 26
+            ExplicitWidth = 103
             ExplicitHeight = 26
           end
         end
@@ -1737,23 +1732,8 @@ object FrmItemsManagement: TFrmItemsManagement
       Align = alTop
       BevelOuter = bvNone
       TabOrder = 4
-      object Label2: TLabel
-        Left = 0
-        Top = 0
-        Width = 46
-        Height = 15
-        Align = alLeft
-        Alignment = taCenter
-        Caption = 'Imagem'
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWindowText
-        Font.Height = -12
-        Font.Name = 'Segoe UI'
-        Font.Style = [fsBold]
-        ParentFont = False
-      end
       object Label3: TLabel
-        Left = 46
+        Left = 0
         Top = 0
         Width = 54
         Height = 15
@@ -1768,7 +1748,7 @@ object FrmItemsManagement: TFrmItemsManagement
         ParentFont = False
       end
       object Label4: TLabel
-        Left = 100
+        Left = 54
         Top = 0
         Width = 97
         Height = 15
@@ -1783,7 +1763,7 @@ object FrmItemsManagement: TFrmItemsManagement
         ParentFont = False
       end
       object Label5: TLabel
-        Left = 197
+        Left = 151
         Top = 0
         Width = 103
         Height = 15

@@ -4,7 +4,8 @@ interface
 
 uses
   System.Generics.Collections,
-  uRecipe;
+  uRecipe,
+  uRecipeItem;
 
 type
   IRecipeRepository = interface
@@ -12,6 +13,7 @@ type
 
     procedure Add(aRecipe: TRecipe);
     procedure Delete(aId: Integer);
+    procedure EditRecipe(aRecipe: TRecipe);
 
     function GetRecipeByDescription(aDescription: String): TRecipe;
     function GetRecipeById(aId: Integer): TRecipe;
